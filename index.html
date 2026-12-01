@@ -901,9 +901,8 @@
 
     <!-- INTERACTIVE CALCULATOR & TELEGRAM SCRIPT -->
     <script>
-        // Telegram Bot Credentials
-        const TG_BOT_TOKEN = '9001602913:AAEWhqSBoJGS8FjQLMDLS-aENsts5YST_1Y';
-        const TG_CHAT_ID = '7882574148';
+        // Cloudflare Worker proxy for Telegram leads
+        const WORKER_URL = 'https://tg-leads-proxy.stepaprivet78.workers.dev';
 
         // Base selected values
         let currentPrice = 7000;
@@ -1016,14 +1015,10 @@
             formStatus.classList.add('hidden');
 
             try {
-                const response = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+                const response = await fetch(WORKER_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        chat_id: TG_CHAT_ID,
-                        text: message,
-                        parse_mode: 'HTML'
-                    })
+                    body: JSON.stringify({ text: message })
                 });
 
                 const data = await response.json();
